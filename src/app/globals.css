@@ -1,67 +1,152 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink-950: #050912;
-  --color-ink-900: #0a1120;
-  --color-ink-850: #0e1729;
-  --color-ink-800: #131f36;
-  --color-ink-700: #1f2f4f;
-  --color-ink-600: #32466e;
-  --color-mist-400: #8ea2c6;
-  --color-mist-300: #b6c5e0;
-  --color-mint-400: #34e0c4;
-  --color-mint-300: #72f1dc;
-  --color-lime-400: #b6f04a;
+  /* Printed-statement palette: warm paper, warm ink, one signal colour. */
+  --color-paper: #f1ece0;
+  --color-paper-2: #e9e2d2;
+  --color-paper-3: #dcd3bf;
+  --color-bone: #fbf8f0;
+  --color-ink: #16130e;
+  --color-ink-2: #201c15;
+  --color-ink-3: #2c261d;
+  --color-ink-4: #3d3629;
+  --color-quiet: #645d4e;
+  --color-quiet-2: #8b8270;
+  --color-signal: #ff5a1f;
+  --color-signal-2: #ff7a45;
+  --color-signal-deep: #b8390f;
+  --color-forest: #124f39;
+  --color-forest-2: #1d7353;
+  --color-ochre: #8a5f10;
+  --font-serif:
+    "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-ink-950 font-sans text-slate-100 antialiased;
-    background-image:
-      radial-gradient(1100px 520px at 12% -8%, rgba(52, 224, 196, 0.14), transparent 60%),
-      radial-gradient(900px 480px at 92% 0%, rgba(126, 106, 255, 0.13), transparent 60%);
-    background-repeat: no-repeat;
+    @apply bg-paper font-sans text-ink antialiased;
   }
   ::selection {
-    background: #34e0c4;
-    color: #050912;
+    background: #ff5a1f;
+    color: #16130e;
   }
   :focus-visible {
-    outline: 2px solid #34e0c4;
+    outline: 2px solid #b8390f;
     outline-offset: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #ff7a45;
+  }
+  input[type="range"] {
+    accent-color: #b8390f;
   }
 }
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-ink-700/80 bg-ink-900/85 shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset];
+    @apply relative rounded-[3px] border border-ink/15 bg-bone;
+  }
+  .card-ink {
+    @apply relative rounded-[3px] border border-bone/10 bg-ink text-bone;
   }
   .field {
-    @apply w-full rounded-lg border border-ink-700 bg-ink-950/70 px-3 py-2 text-sm text-slate-100 transition placeholder:text-mist-400/50 focus:border-mint-400 focus:outline-none;
+    @apply w-full rounded-[2px] border border-ink/25 bg-bone px-3 py-2.5 text-sm text-ink transition placeholder:text-ink/35 focus:border-signal-deep focus:outline-none;
+  }
+  .field-dark {
+    @apply w-full rounded-[2px] border border-bone/20 bg-ink-2 px-3.5 py-3 text-sm leading-relaxed text-bone transition placeholder:text-bone/35 focus:border-signal focus:outline-none;
   }
   .label {
-    @apply mb-1.5 flex items-center gap-2 text-xs font-medium tracking-wide text-mist-400 uppercase;
+    @apply mb-1.5 flex items-center gap-2 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-quiet uppercase;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-mint-400 px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-mint-300 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-signal px-5 py-3 text-sm font-bold tracking-[0.01em] text-ink shadow-[4px_4px_0_0_#16130e] transition hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-signal-2 hover:shadow-[2px_2px_0_0_#16130e] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none;
+  }
+  .btn-ink {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-ink px-4 py-2.5 text-sm font-semibold text-bone transition hover:bg-ink-3;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink-600 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-mint-400 hover:text-mint-300;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-ink/30 bg-transparent px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-ink hover:bg-bone disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost-light {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-bone/30 bg-transparent px-4 py-2.5 text-sm font-semibold text-bone transition hover:border-bone hover:bg-bone/10 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .pill {
-    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap;
+    @apply inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.08em] whitespace-nowrap uppercase;
   }
   .eyebrow {
-    @apply text-xs font-semibold tracking-[0.18em] text-mint-400 uppercase;
+    @apply font-mono text-[11px] font-semibold tracking-[0.2em] text-signal-deep uppercase;
+  }
+  .eyebrow-light {
+    @apply font-mono text-[11px] font-semibold tracking-[0.2em] text-signal-2 uppercase;
+  }
+  .display {
+    @apply font-serif font-bold tracking-[-0.025em];
+  }
+  .fig {
+    font-family: var(--font-serif);
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.02em;
   }
 }
 
-input[type="range"] {
-  accent-color: #34e0c4;
+/* Ruler-tick strip: the "meter line" motif. */
+.ticks {
+  height: 7px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(22, 19, 14, 0.3) 0,
+    rgba(22, 19, 14, 0.3) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+}
+.ticks-dark {
+  height: 7px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(250, 247, 239, 0.28) 0,
+    rgba(250, 247, 239, 0.28) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+}
+.dotgrid {
+  background-image: radial-gradient(rgba(250, 247, 239, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Quiet, numbered disclosure for per-line evidence. */
+details.ledger-details > summary {
+  list-style: none;
+}
+details.ledger-details > summary::-webkit-details-marker {
+  display: none;
+}
+details.ledger-details > summary .chev {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+details.ledger-details[open] > summary .chev {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-primary,
+  details.ledger-details > summary .chev {
+    transition: none;
+  }
+  .btn-primary:hover {
+    transform: none;
+  }
 }

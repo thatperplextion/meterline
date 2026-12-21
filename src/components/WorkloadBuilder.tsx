@@ -126,7 +126,7 @@ function FieldLabel({ htmlFor, children, inferred }: { htmlFor?: string; childre
     <label className="label" htmlFor={htmlFor}>
       <span>{children}</span>
       {inferred ? (
-        <span className="pill border-amber-400/40 bg-amber-400/10 text-[10px] text-amber-300 normal-case">Inferred</span>
+        <span className="pill border-ochre/40 bg-ochre/10 text-[9.5px] text-ochre normal-case">Inferred</span>
       ) : null}
     </label>
   );
@@ -285,49 +285,55 @@ export default function WorkloadBuilder() {
   const inferredCount = draft.lines.reduce((n, l) => n + Object.values(l.inferred).filter(Boolean).length, 0);
 
   return (
-    <section id="builder" className="card p-5 sm:p-7" aria-labelledby="builder-title">
+    <section id="builder-panel" className="card overflow-hidden p-0" aria-labelledby="builder-title">
       <h2 id="builder-title" className="sr-only">
         Describe your workload
       </h2>
 
-      {/* ---------- Plain-English intake ---------- */}
-      <div className="rounded-xl border border-mint-400/25 bg-gradient-to-br from-mint-400/[0.09] via-transparent to-transparent p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-base font-semibold text-white">
-            <span className="mr-2 text-mint-400">01</span>Describe it in plain English
-          </h3>
-          <span className="pill border-mint-400/30 bg-mint-400/10 text-mint-300">Optional AI step</span>
+      {/* ---------- 01 Plain-English intake ---------- */}
+      <div className="on-dark border-b border-ink/20 bg-ink p-5 text-bone sm:p-7 lg:p-8">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="eyebrow-light">Step 01 / Plain English</p>
+            <h3 className="mt-2.5 font-serif text-xl font-semibold text-bone sm:text-2xl">
+              Describe it. We will line it up.
+            </h3>
+          </div>
+          <span className="pill border-signal-2/50 text-signal-2">Optional AI step</span>
         </div>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-mist-300">
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-bone/60">
           Write what you run and how much. We turn it into editable workload lines. Nothing is priced until you
-          review the fields and press <span className="font-medium text-white">Calculate</span>.
+          review the fields and press <span className="font-semibold text-bone">Calculate</span>.
         </p>
         <label className="sr-only" htmlFor="intake-text">
           Describe your LLM workload
         </label>
         <textarea
           id="intake-text"
-          className="field mt-3 min-h-28 resize-y leading-relaxed"
+          className="field-dark mt-4 min-h-28 resize-y"
           maxLength={2000}
           placeholder={'e.g. "We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets."'}
           value={draft.intakeText}
           onChange={(e) => updateDraft((d) => ({ ...d, intakeText: e.target.value }))}
         />
-        <div className="mt-3 flex flex-wrap items-center gap-3">
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
           <button type="button" className="btn-primary" onClick={runExtraction} disabled={extracting}>
             {extracting ? "Reading your description…" : "Extract workload lines"}
             {!extracting ? <span aria-hidden="true">→</span> : null}
           </button>
-          <span className="text-xs text-mist-400">
+          <span className="max-w-md text-xs leading-relaxed text-bone/50">
             Uses one small LLM call. If it is off, busy or returns bad data, the manual form below still works.
           </span>
         </div>
         {intakeError ? (
-          <div role="alert" className="mt-3 rounded-lg border border-amber-400/40 bg-amber-400/10 p-3 text-sm text-amber-200">
-            <p className="font-medium">AI intake is not available. Use the manual form below.</p>
-            <p className="mt-1 text-amber-100/90">{intakeError.message}</p>
+          <div
+            role="alert"
+            className="mt-4 rounded-[2px] border border-signal-2/50 border-l-[3px] border-l-signal-2 bg-ink-2 p-4 text-sm text-bone"
+          >
+            <p className="font-semibold">AI intake is not available. Use the manual form below.</p>
+            <p className="mt-1 text-bone/65">{intakeError.message}</p>
             {intakeError.errors?.length ? (
-              <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs text-amber-100/80">
+              <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs text-bone/55">
                 {intakeError.errors.slice(0, 4).map((e) => (
                   <li key={e}>{e}</li>
                 ))}
@@ -337,19 +343,20 @@ export default function WorkloadBuilder() {
         ) : null}
       </div>
 
-      {/* ---------- Review + manual form ---------- */}
-      <div ref={reviewRef} className="mt-7 scroll-mt-6">
+      {/* ---------- 02 Review + manual form ---------- */}
+      <div ref={reviewRef} className="scroll-mt-4 p-5 sm:p-7 lg:p-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h3 className="text-base font-semibold text-white">
-              <span className="mr-2 text-mint-400">02</span>Review and edit each workload line
+            <p className="eyebrow">Step 02 / Review</p>
+            <h3 className="mt-2.5 font-serif text-xl font-semibold text-ink sm:text-2xl">
+              Check each line before it is priced.
             </h3>
-            <p className="mt-1 text-sm text-mist-300">
+            <p className="mt-1.5 text-sm text-quiet">
               {draft.lines.length} {draft.lines.length === 1 ? "line" : "lines"}
               {inferredCount > 0 ? (
                 <>
                   {" · "}
-                  <span className="text-amber-300">
+                  <span className="font-semibold text-ochre">
                     {inferredCount} {inferredCount === 1 ? "value was" : "values were"} inferred
                   </span>{" "}
                   (marked below). Change anything that is off.
@@ -365,26 +372,36 @@ export default function WorkloadBuilder() {
         </div>
 
         {draft.extraction ? (
-          <div className="mt-3 rounded-lg border border-mint-400/30 bg-mint-400/[0.07] p-3 text-sm text-mint-100">
-            <span className="font-semibold text-mint-300">AI extraction ready to review.</span>{" "}
+          <div className="mt-4 border-l-[3px] border-signal bg-paper-2/70 px-4 py-3 text-sm text-ink">
+            <span className="font-semibold">AI extraction ready to review.</span>{" "}
             {draft.extraction.summary}{" "}
-            <span className="text-mist-400">Fields marked “Inferred” were guessed or defaulted by the model. Edit any value to clear the mark. Cost is calculated only when you press Calculate.</span>
+            <span className="text-quiet">
+              Fields marked “Inferred” were guessed or defaulted by the model. Edit any value to clear the mark. Cost
+              is calculated only when you press Calculate.
+            </span>
           </div>
         ) : null}
 
-        <div className="mt-4 space-y-4">
+        <div className="mt-5 space-y-4">
           {draft.lines.map((line, index) => {
             const isInferred = (f: LineField) => Boolean(line.inferred[f]);
             const modelInfo = MODELS.find((m) => m.id === line.modelId);
             return (
-              <fieldset key={line.id} className="rounded-xl border border-ink-700 bg-ink-950/50 p-4 sm:p-5">
+              <fieldset key={line.id} className="rounded-[2px] border border-ink/15 bg-paper/60 p-4 sm:p-5">
                 <legend className="sr-only">Workload line {index + 1}</legend>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="pill border-ink-600 bg-ink-800 text-mist-300">Line {index + 1}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 pb-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="font-mono text-[10.5px] font-semibold tracking-[0.16em] text-signal-deep uppercase">
+                      Line {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="hidden truncate font-serif text-base font-semibold text-ink sm:inline">
+                      {line.name || "Untitled line"}
+                    </span>
+                  </div>
                   {draft.lines.length > 1 ? (
                     <button
                       type="button"
-                      className="text-xs font-medium text-mist-400 underline-offset-4 transition hover:text-rose-300 hover:underline"
+                      className="font-mono text-[10px] font-medium tracking-[0.1em] text-quiet uppercase underline-offset-4 transition hover:text-signal-deep hover:underline"
                       onClick={() => removeLine(line.id)}
                       aria-label={`Remove ${line.name || `line ${index + 1}`}`}
                     >
@@ -393,7 +410,7 @@ export default function WorkloadBuilder() {
                   ) : null}
                 </div>
 
-                <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <div className="lg:col-span-2">
                     <FieldLabel htmlFor={`${line.id}-name`} inferred={isInferred("name")}>
                       Line name
@@ -477,9 +494,11 @@ export default function WorkloadBuilder() {
                       ))}
                     </select>
                     {modelInfo?.priceNote ? (
-                      <p className="mt-1 text-[11px] leading-snug text-amber-300/90">{modelInfo.priceNote}</p>
+                      <p className="mt-1 text-[11px] leading-snug text-ochre">{modelInfo.priceNote}</p>
                     ) : (
-                      <p className="mt-1 text-[11px] text-mist-400">Price: USD per 1M input / output tokens</p>
+                      <p className="mt-1 font-mono text-[10px] tracking-[0.04em] text-quiet">
+                        USD per 1M input / output tokens
+                      </p>
                     )}
                   </div>
                   <div>
@@ -534,7 +553,10 @@ export default function WorkloadBuilder() {
 
                   <div>
                     <FieldLabel htmlFor={`${line.id}-cache`} inferred={isInferred("cachePrefixShare")}>
-                      Repeated prefix for caching: <span className="ml-1 text-mint-300 tabular-nums normal-case">{Math.round(line.cachePrefixShare * 100)}%</span>
+                      Repeated prefix for caching:{" "}
+                      <span className="ml-1 font-semibold text-signal-deep tabular-nums normal-case">
+                        {Math.round(line.cachePrefixShare * 100)}%
+                      </span>
                     </FieldLabel>
                     <input
                       id={`${line.id}-cache`}
@@ -547,11 +569,16 @@ export default function WorkloadBuilder() {
                       aria-valuetext={`${Math.round(line.cachePrefixShare * 100)} percent of input is a repeated prefix`}
                       onChange={(e) => updateLine(line.id, { cachePrefixShare: Number(e.target.value) / 100 }, "cachePrefixShare")}
                     />
-                    <p className="mt-1 text-[11px] text-mist-400">Share of input tokens that repeats between requests (system prompt, shared context).</p>
+                    <p className="mt-1 text-[11px] leading-snug text-quiet">
+                      Share of input tokens that repeats between requests (system prompt, shared context).
+                    </p>
                   </div>
                   <div>
                     <FieldLabel htmlFor={`${line.id}-batch`} inferred={isInferred("batchShare")}>
-                      Requests that can wait 24h: <span className="ml-1 text-mint-300 tabular-nums normal-case">{Math.round(line.batchShare * 100)}%</span>
+                      Requests that can wait 24h:{" "}
+                      <span className="ml-1 font-semibold text-signal-deep tabular-nums normal-case">
+                        {Math.round(line.batchShare * 100)}%
+                      </span>
                     </FieldLabel>
                     <input
                       id={`${line.id}-batch`}
@@ -564,7 +591,9 @@ export default function WorkloadBuilder() {
                       aria-valuetext={`${Math.round(line.batchShare * 100)} percent of requests can wait up to 24 hours`}
                       onChange={(e) => updateLine(line.id, { batchShare: Number(e.target.value) / 100 }, "batchShare")}
                     />
-                    <p className="mt-1 text-[11px] text-mist-400">Share of requests that can use the provider’s slower, cheaper batch API.</p>
+                    <p className="mt-1 text-[11px] leading-snug text-quiet">
+                      Share of requests that can use the provider’s slower, cheaper batch API.
+                    </p>
                   </div>
                 </div>
               </fieldset>
@@ -573,7 +602,10 @@ export default function WorkloadBuilder() {
         </div>
 
         {calcErrors.length > 0 ? (
-          <div role="alert" className="mt-4 rounded-lg border border-rose-400/40 bg-rose-400/10 p-3 text-sm text-rose-200">
+          <div
+            role="alert"
+            className="mt-5 rounded-[2px] border border-signal-deep/40 border-l-[3px] border-l-signal-deep bg-signal/10 p-4 text-sm text-ink"
+          >
             <ul className="list-disc space-y-0.5 pl-5">
               {calcErrors.slice(0, 5).map((e) => (
                 <li key={e}>{e}</li>
@@ -582,12 +614,12 @@ export default function WorkloadBuilder() {
           </div>
         ) : null}
 
-        <div className="mt-6 flex flex-wrap items-center gap-4">
-          <button type="button" className="btn-primary px-6 py-3.5 text-base" onClick={calculate} disabled={calculating}>
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-ink/10 pt-6">
+          <button type="button" className="btn-primary px-7 py-3.5 text-base" onClick={calculate} disabled={calculating}>
             {calculating ? "Calculating…" : "Calculate my savings"}
             {!calculating ? <span aria-hidden="true">→</span> : null}
           </button>
-          <p className="text-xs text-mist-400">
+          <p className="max-w-xs text-xs leading-relaxed text-quiet">
             Free, no sign-up to see results. Your form is saved in this browser only.
           </p>
         </div>

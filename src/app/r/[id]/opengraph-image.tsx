@@ -9,6 +9,8 @@ export const contentType = "image/png";
 
 type Props = { params: Promise<{ id: string }> };
 
+const TICKS = Array.from({ length: 58 });
+
 export default async function Image({ params }: Props) {
   const { id } = await params;
   let result: ReportResult | null = null;
@@ -39,49 +41,118 @@ export default async function Image({ params }: Props) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "56px 64px",
-          background: "linear-gradient(135deg, #050912 0%, #0b1730 55%, #0a2a2c 100%)",
-          color: "#e6ecf7",
+          padding: "48px 64px 46px 64px",
+          background: "#f1ece0",
+          color: "#16130e",
           fontFamily: "Arial, Helvetica, sans-serif",
         }}
       >
+        {/* Ruler ticks */}
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 10, height: 12 }}>
+          {TICKS.map((_, i) => (
+            <div
+              key={i}
+              style={{ width: 1, height: i % 8 === 0 ? 12 : 6, background: "rgba(22,19,14,0.35)" }}
+            />
+          ))}
+        </div>
+
+        {/* Masthead */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 40, background: "#34e0c4", borderRadius: 10, padding: "0 9px 9px 9px" }}>
-              <div style={{ width: 5, height: 12, background: "#050912", borderRadius: 2 }} />
-              <div style={{ width: 5, height: 22, background: "#050912", borderRadius: 2 }} />
-              <div style={{ width: 5, height: 9, background: "#050912", borderRadius: 2 }} />
-              <div style={{ width: 5, height: 28, background: "#050912", borderRadius: 2 }} />
+            <div
+              style={{
+                display: "flex",
+                alignItems: "flex-end",
+                gap: 3,
+                height: 44,
+                width: 44,
+                background: "#ff5a1f",
+                borderRadius: 3,
+                padding: "0 7px 7px 7px",
+              }}
+            >
+              <div style={{ width: 5, height: 10, background: "#16130e" }} />
+              <div style={{ width: 5, height: 24, background: "#16130e" }} />
+              <div style={{ width: 5, height: 6, background: "#16130e" }} />
+              <div style={{ width: 5, height: 17, background: "#16130e" }} />
             </div>
-            <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: -0.5 }}>Meterline</div>
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <div style={{ fontSize: 34, fontWeight: 800, letterSpacing: -0.8 }}>Meterline</div>
+              <div style={{ fontSize: 15, color: "#645d4e", letterSpacing: 3, textTransform: "uppercase" }}>
+                LLM Cost Optimizer
+              </div>
+            </div>
           </div>
-          <div style={{ display: "flex", fontSize: 22, color: "#8ea2c6" }}>LLM Savings Report</div>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 17,
+              color: "#645d4e",
+              letterSpacing: 3,
+              textTransform: "uppercase",
+              border: "1px solid rgba(22,19,14,0.25)",
+              padding: "8px 16px",
+            }}
+          >
+            LLM Savings Statement
+          </div>
         </div>
 
+        {/* Figure */}
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 26, color: "#34e0c4", letterSpacing: 2, textTransform: "uppercase", fontWeight: 700 }}>
-            {label}
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <div style={{ width: 12, height: 12, background: "#ff5a1f" }} />
+            <div style={{ fontSize: 22, color: "#b8390f", letterSpacing: 3, textTransform: "uppercase", fontWeight: 700 }}>
+              {label}
+            </div>
           </div>
-          <div style={{ display: "flex", fontSize: 148, fontWeight: 800, lineHeight: 1.05, letterSpacing: -4, color: low ? "#e6ecf7" : "#72f1dc" }}>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 156,
+              fontWeight: 800,
+              lineHeight: 1.02,
+              letterSpacing: -6,
+              color: low ? "#16130e" : "#124f39",
+              marginTop: 6,
+            }}
+          >
             {annual}
           </div>
-          <div style={{ display: "flex", fontSize: 30, color: "#b6c5e0", marginTop: 6 }}>
-            {low
-              ? "This stack is already close to the cheapest it can be."
-              : `${monthly} a month across ${lines} workload ${lines === 1 ? "line" : "lines"}.`}
+          <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 8 }}>
+            <div style={{ width: 64, height: 4, background: "#ff5a1f" }} />
+            <div style={{ fontSize: 27, color: "#645d4e" }}>
+              {low
+                ? "This stack is already close to the cheapest it can be."
+                : `${monthly} a month across ${lines} workload ${lines === 1 ? "line" : "lines"}.`}
+            </div>
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #1f2f4f", paddingTop: 22 }}>
-          <div style={{ display: "flex", gap: 36, fontSize: 24, color: "#b6c5e0" }}>
+        {/* Ledger footer */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderTop: "1px solid rgba(22,19,14,0.25)",
+            paddingTop: 20,
+          }}
+        >
+          <div style={{ display: "flex", gap: 40, fontSize: 22, color: "#645d4e" }}>
             <div style={{ display: "flex" }}>
-              Today: <span style={{ color: "#fff", fontWeight: 700, marginLeft: 8 }}>{current}/mo</span>
+              Today:{" "}
+              <span style={{ color: "#16130e", fontWeight: 700, marginLeft: 8 }}>{current}/mo</span>
             </div>
             <div style={{ display: "flex" }}>
-              With Meterline: <span style={{ color: "#fff", fontWeight: 700, marginLeft: 8 }}>{optimised}/mo</span>
+              With Meterline:{" "}
+              <span style={{ color: "#124f39", fontWeight: 700, marginLeft: 8 }}>{optimised}/mo</span>
             </div>
           </div>
-          <div style={{ display: "flex", fontSize: 20, color: "#8ea2c6" }}>Prices checked {checked}</div>
+          <div style={{ display: "flex", fontSize: 17, color: "#645d4e", letterSpacing: 2, textTransform: "uppercase" }}>
+            Prices checked {checked}
+          </div>
         </div>
       </div>
     ),

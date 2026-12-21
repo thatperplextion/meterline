@@ -68,11 +68,11 @@ export default function LeadForm({ reportId, mode, stack }: Props) {
 
   if (done) {
     return (
-      <div className="rounded-xl border border-mint-400/30 bg-mint-400/[0.07] p-5" role="status">
-        <p className="text-base font-semibold text-white">
+      <div className="rounded-[2px] border border-forest/40 bg-forest/[0.06] p-5" role="status">
+        <p className="font-serif text-xl font-semibold text-ink">
           {isAlerts ? "You are on the price-drop list." : "Saved. Your report link is ready."}
         </p>
-        <p className="mt-2 text-sm leading-relaxed text-mist-300">
+        <p className="mt-2 text-sm leading-relaxed text-quiet">
           {isAlerts
             ? "We will email you when a model in your stack changes price or a cheaper option appears that fits your workload."
             : done.emailed
@@ -80,7 +80,7 @@ export default function LeadForm({ reportId, mode, stack }: Props) {
               : "Email sending is not configured on this server, so the message was written to the local outbox (.data/outbox.log). Your report link is in the address bar and below."}
         </p>
         {!isAlerts ? (
-          <p className="mt-3 text-sm break-all text-mint-300">{typeof window !== "undefined" ? window.location.href : ""}</p>
+          <p className="mt-3 font-mono text-xs break-all text-forest">{typeof window !== "undefined" ? window.location.href : ""}</p>
         ) : null}
       </div>
     );
@@ -158,7 +158,7 @@ export default function LeadForm({ reportId, mode, stack }: Props) {
         ) : null}
       </div>
       {error ? (
-        <p role="alert" className="text-sm text-rose-300">
+        <p role="alert" className="text-sm font-medium text-signal-deep">
           {error}
         </p>
       ) : null}
@@ -166,7 +166,7 @@ export default function LeadForm({ reportId, mode, stack }: Props) {
         <button type="submit" className="btn-primary" disabled={sending}>
           {sending ? "Sending…" : isAlerts ? "Notify me when prices drop" : "Email me this report"}
         </button>
-        <p className="text-xs text-mist-400">
+        <p className="max-w-xs text-xs leading-relaxed text-quiet">
           {isAlerts
             ? "One email when prices change for your stack. No newsletter."
             : "We send a link to this report. Your email is never shown on the public page."}

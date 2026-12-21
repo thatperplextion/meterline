@@ -29,7 +29,7 @@ export default function ShareButton() {
   }
 
   return (
-    <button type="button" className="btn-ghost" onClick={copy} aria-live="polite">
+    <button type="button" className="btn-ghost px-3.5 py-2 text-xs" onClick={copy} aria-live="polite">
       {copied ? "Link copied" : "Copy share link"}
     </button>
   );

@@ -1,10 +1,21 @@
 # Meterline: LLM Cost Optimizer
 
-Meterline is a free public web app for engineers and founders who pay for LLM APIs. A visitor describes their workload (in plain English or in a form) and gets an instant, deterministic cost report: current monthly spend, cheaper models that still meet their quality bar, the pricing levers they miss, and their monthly and annual savings. It is also a lead tool for Meterline, which sells discounted committed-use API capacity and a routing gateway.
+Meterline is a free LLM cost optimizer for engineers and engineering leaders who need to understand and reduce API spend. It compares current model prices, quality tiers, caching, batch, routing, and committed-capacity assumptions in a deterministic report. The app is designed to help teams find savings before they commit to a model or API contract.
 
-- **Live app:** _deployed link placeholder — add the URL after the first deploy_
+- **Live app:** [meterline-amber.vercel.app](https://meterline-amber.vercel.app)
+- **Public source repository:** [github.com/thatperplextion/meterline](https://github.com/thatperplextion/meterline)
 - **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Vitest
 - **Prices checked:** 2026-12-21 (see [PRICING_SOURCES.md](PRICING_SOURCES.md))
+
+## Screenshots
+
+![Meterline mobile landing page](screenshots/01-mobile-landing.png)
+
+![Workload builder](screenshots/02-workload-builder.png)
+
+![Cost optimization method](screenshots/03-method.png)
+
+**Demo video:** _Add a link to a recording of the deployed app before submission._
 
 ## Quick start
 
@@ -27,7 +38,7 @@ npm run typecheck
 npm run build
 ```
 
-Copy `.env.example` to `.env.local` to configure keys. Never commit real keys.
+Copy `.env.example` to `.env.local` to configure keys. Never commit real keys. To redeploy the connected Vercel project, push to `main` or run `npx vercel --prod` after authenticating with Vercel.
 
 ## Environment variables
 
@@ -66,14 +77,15 @@ Copy `.env.example` to `.env.local` to configure keys. Never commit real keys.
 | `MODEL_TIERS.md` | Quality tiers per task type with evidence and judgment calls. |
 | `PROMPTS.md` | Full intake prompt, output schema, why, and what did not work. |
 
-## Deploying
+## Deployment and live checks
 
-1. Push this folder to a GitHub repo and import it in Vercel (or any Next.js host). Build command `npm run build`.
-2. Create a Supabase project, run `supabase/schema.sql`, and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` on the host.
-3. Set `NEXT_PUBLIC_APP_URL` to the deployed URL.
-4. Optional, for AI intake: set `LLM_API_KEY` (a key with a hard spend limit on the provider side as a second layer). Set `LLM_INPUT_PRICE_PER_M` and `LLM_OUTPUT_PRICE_PER_M` to the model's real prices so the $5/day cap is accurate.
-5. Optional, for email: verify a domain in Resend and set `RESEND_API_KEY` and `EMAIL_FROM`.
-6. Check Lighthouse mobile on the deployed URL (targets: Performance ≥ 85, Accessibility ≥ 90, Best Practices ≥ 90).
+The production deployment is [https://meterline-amber.vercel.app](https://meterline-amber.vercel.app), hosted on Vercel and connected to this GitHub repository. Build command: `npm run build`.
+
+For a production setup, create a Supabase project and run `supabase/schema.sql`, then set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel. Set `NEXT_PUBLIC_APP_URL` to `https://meterline-amber.vercel.app`. To enable AI intake, configure `LLM_API_KEY`, `LLM_MODEL`, and the matching `LLM_INPUT_PRICE_PER_M` / `LLM_OUTPUT_PRICE_PER_M` values; set a provider-side hard spend limit too. To enable transactional email, verify a sender domain in Resend and configure `RESEND_API_KEY` and `EMAIL_FROM`. Keep all secrets in the host, never in the repository.
+
+Without those integration keys, reports and leads use the local file fallback, email is written to a local outbox, and AI intake is disabled. Local-file persistence is not durable storage on a serverless host. Live Supabase, Resend, and LLM integration checks are still pending credentials.
+
+Mobile Lighthouse on the deployed URL: Performance **95**, Accessibility **96**, Best Practices **96** (README targets: 85 / 90 / 90). Latest GitHub Actions CI run passed on `main`.
 
 ## Decisions (5 trade-offs)
 
@@ -83,6 +95,9 @@ Copy `.env.example` to `.env.local` to configure keys. Never commit real keys.
 4. **The LLM only extracts structure; it never touches cost maths.** Every number in the report comes from deterministic code and published prices. Trade-off: the intake model can still make bad guesses about traffic or tokens, so extracted fields are shown as editable and inferred values are marked before anything is priced.
 5. **Levers are applied in a fixed order and each one acts only on what the previous left.** This makes "no double-counting" a testable invariant (lever savings always sum to current minus optimised). Trade-off: results are conservative — for example, batch is computed on post-cache cost and Groq's non-stacking rule is respected, so shown savings are lower than a naive calculator's.
 
-## Not done yet (later step)
+## Business and reflection notes
 
-`BUILD_LOG.md`, `RETRO.md`, `CUSTOMER_CONVERSATIONS.md`, `GTM.md`, `UNIT_ECONOMICS.md` and `METRICS.md` are intentionally left out of this MVP. No deployment or paid sign-up was done.
+- [GTM.md](GTM.md) and [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md) are planning hypotheses, not validated results.
+- [METRICS.md](METRICS.md) defines a proposed measurement plan; instrumentation is not yet implemented.
+- [LANDING_COPY.md](LANDING_COPY.md) contains draft copy and clearly labeled placeholder social proof.
+- [BUILD_LOG.md](BUILD_LOG.md), [RETRO.md](RETRO.md), and [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) need truthful first-person input and/or real interviews before submission. No customer conversations or demo recording have been supplied.

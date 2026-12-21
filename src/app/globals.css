@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #050912;
+  --color-ink-900: #0a1120;
+  --color-ink-850: #0e1729;
+  --color-ink-800: #131f36;
+  --color-ink-700: #1f2f4f;
+  --color-ink-600: #32466e;
+  --color-mist-400: #8ea2c6;
+  --color-mist-300: #b6c5e0;
+  --color-mint-400: #34e0c4;
+  --color-mint-300: #72f1dc;
+  --color-lime-400: #b6f04a;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-950 font-sans text-slate-100 antialiased;
+    background-image:
+      radial-gradient(1100px 520px at 12% -8%, rgba(52, 224, 196, 0.14), transparent 60%),
+      radial-gradient(900px 480px at 92% 0%, rgba(126, 106, 255, 0.13), transparent 60%);
+    background-repeat: no-repeat;
+  }
+  ::selection {
+    background: #34e0c4;
+    color: #050912;
+  }
+  :focus-visible {
+    outline: 2px solid #34e0c4;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-ink-700/80 bg-ink-900/85 shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset];
+  }
+  .field {
+    @apply w-full rounded-lg border border-ink-700 bg-ink-950/70 px-3 py-2 text-sm text-slate-100 transition placeholder:text-mist-400/50 focus:border-mint-400 focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 flex items-center gap-2 text-xs font-medium tracking-wide text-mist-400 uppercase;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-mint-400 px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-mint-300 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink-600 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-mint-400 hover:text-mint-300;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.18em] text-mint-400 uppercase;
+  }
+}
+
+input[type="range"] {
+  accent-color: #34e0c4;
+}

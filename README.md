@@ -83,7 +83,7 @@ The production deployment is [https://meterline-amber.vercel.app](https://meterl
 
 For a production setup, create a Supabase project and run `supabase/schema.sql`, then set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel. Set `NEXT_PUBLIC_APP_URL` to `https://meterline-amber.vercel.app`. To enable AI intake, configure `LLM_API_KEY`, `LLM_MODEL`, and the matching `LLM_INPUT_PRICE_PER_M` / `LLM_OUTPUT_PRICE_PER_M` values; set a provider-side hard spend limit too. To enable transactional email, verify a sender domain in Resend and configure `RESEND_API_KEY` and `EMAIL_FROM`. Keep all secrets in the host, never in the repository.
 
-Without those integration keys, reports and leads use the local file fallback, email is written to a local outbox, and AI intake is disabled. Local-file persistence is not durable storage on a serverless host. Live Supabase, Resend, and LLM integration checks are still pending credentials.
+Without those integration keys, reports and leads use the local file fallback, email is written to a local outbox, and AI intake is disabled. Local-file persistence is not durable storage on a serverless host. Live checks on 2026-12-22: production (`/api/reports`) wrote a report to the Supabase `reports` table; locally, `/api/leads` stored a lead in Supabase and Resend delivered the report email from `reports@ratemarq.com`. The LLM intake (Groq, `openai/gpt-oss-120b`) is configured but not yet tested live, pending an API key.
 
 Mobile Lighthouse on the deployed URL: Performance **95**, Accessibility **96**, Best Practices **96** (README targets: 85 / 90 / 90). Latest GitHub Actions CI run passed on `main`.
 

@@ -18,7 +18,7 @@ Do not present this as a testimonial or measured customer saving. Replace it onl
 
 ### Is my data stored?
 
-Workload drafts stay in your browser until you submit them for a report. A submitted report is stored so its unique link can be opened. Contact details are collected only if you choose to email a report or request price alerts, and are not included in the public report. In the current deployment, persistent Supabase storage is not configured; serverless local-file fallback is not durable. Configure and verify Supabase before claiming production persistence.
+Workload drafts stay in your browser until you submit them for a report. A submitted report is stored so its unique link can be opened. Contact details are collected only if you choose to email a report or request price alerts, and are not included in the public report. Reports and contact details are stored in a private Supabase Postgres database that only the server can access.
 
 ### How accurate is this?
 

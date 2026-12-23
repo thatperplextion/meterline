@@ -239,6 +239,21 @@ export default function WorkloadBuilder() {
   }
 
   async function calculate() {
+    // The server clamps out-of-range numbers, so an empty field (parsed as 0) must be caught here.
+    const missing = draft.lines
+      .map((l, i) => {
+        const empty = [
+          l.requestsPerMonth < LIMITS.minRequestsPerMonth && "requests / month",
+          l.avgInputTokens < LIMITS.minTokens && "input tokens",
+          l.avgOutputTokens < LIMITS.minTokens && "output tokens",
+        ].filter(Boolean);
+        return empty.length ? `Line ${i + 1} (${l.name || "untitled"}): enter ${empty.join(", ")}.` : null;
+      })
+      .filter((e): e is string => e !== null);
+    if (missing.length) {
+      setCalcErrors(missing);
+      return;
+    }
     setCalcErrors([]);
     setCalculating(true);
     try {

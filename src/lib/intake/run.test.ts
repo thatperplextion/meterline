@@ -178,6 +178,22 @@ describe("intake LLM call: validation, fallback and spend cap", () => {
     expect(calls).toEqual([{ op: "reserve", usd: expect.any(Number) }]);
   });
 
+  it("disables reasoning only for OpenRouter", async () => {
+    const bodies: Record<string, unknown>[] = [];
+    const fetchImpl = vi.fn(async (_url: string, init: RequestInit) => {
+      bodies.push(JSON.parse(String(init.body)));
+      return jsonResponse({ choices: [{ message: { content: goodContent } }] });
+    }) as unknown as typeof fetch;
+    await runIntake("Some workload here", { config, ledger: makeLedger().ledger, fetchImpl });
+    await runIntake("Some workload here", {
+      config: { ...config, baseUrl: "https://openrouter.ai/api/v1" },
+      ledger: makeLedger().ledger,
+      fetchImpl,
+    });
+    expect(bodies[0].reasoning).toBeUndefined();
+    expect(bodies[1].reasoning).toEqual({ enabled: false });
+  });
+
   it("keeps the worst-case cost of a 2,000-character request far below one cent", () => {
     expect(estimateMaxCallCostUsd(config, "x".repeat(2000))).toBeLessThan(0.01);
   });

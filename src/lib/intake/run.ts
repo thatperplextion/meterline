@@ -82,6 +82,8 @@ export async function runIntake(text: string, deps: RunIntakeDeps): Promise<Inta
         temperature: 0,
         max_tokens: INTAKE_MAX_OUTPUT_TOKENS,
         response_format: { type: "json_object" },
+        // OpenRouter-only field (OpenAI rejects unknown params); reasoning models blow the 15s timeout otherwise.
+        ...(config.baseUrl.includes("openrouter.ai") && { reasoning: { enabled: false } }),
       }),
       signal: AbortSignal.timeout(config.timeoutMs),
     });

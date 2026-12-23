@@ -334,7 +334,7 @@ export const MODELS: ModelInfo[] = [
   }),
   model({
     id: "mistral-small-4",
-    apiId: "mistral-small-4-0-26-03",
+    apiId: "mistral-small-2603",
     name: "Mistral Small 4",
     providerId: "mistral",
     slots: ["mid"],

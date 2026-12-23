@@ -58,7 +58,7 @@ Official page: <https://docs.mistral.ai/inference/pricing>
 
 - Mistral Large 4 (`mistral-large-4-0`): input $0.70 / output $2.10 per 1M tokens - https://docs.mistral.ai/inference/pricing - checked 2026-12-21
   - Cache read: $0.07. Cache write: no separate fee listed ($0 in the engine). Batch: 50% off Standard ($0.35 / $1.05).
-- Mistral Small 4 (`mistral-small-4-0-26-03`): input $0.15 / output $0.60 per 1M tokens - https://docs.mistral.ai/inference/pricing - checked 2026-12-21
+- Mistral Small 4 (`mistral-small-2603`): input $0.15 / output $0.60 per 1M tokens - https://docs.mistral.ai/inference/pricing - checked 2026-12-21
   - Cache price: not listed on the official table, so the engine counts no caching saving. Batch: 50% off Standard ($0.075 / $0.30).
 - Ministral 3 8B (`ministral-3-8b-25-12`): input $0.15 / output $0.15 per 1M tokens - https://docs.mistral.ai/inference/pricing - checked 2026-12-21
   - Cache price: not listed. Batch: 50% off Standard ($0.075 / $0.075).

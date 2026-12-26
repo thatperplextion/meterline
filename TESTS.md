@@ -1,6 +1,6 @@
 # Tests
 
-Run everything (38 tests, 6 files, no network, no keys needed):
+Run everything (39 tests, 6 files, no network, no keys needed):
 
 ```bash
 npm test           # vitest run
@@ -44,7 +44,7 @@ Pure, deterministic maths. No network, no LLM.
 - Invalid data is rejected: unknown model (`gpt-4-class`), provider/model mismatch, bad task type, bad quality requirement, missing numeric field, numeric field sent as a string.
 - Non-JSON text, zero lines, more than six lines are rejected; unexpected extra keys from the model are dropped.
 
-## `src/lib/intake/run.test.ts` — intake call, fallback and cap (7 tests)
+## `src/lib/intake/run.test.ts` — intake call, fallback and cap (8 tests)
 
 Mocked LLM responses and an in-memory spend ledger:
 
@@ -54,6 +54,7 @@ Mocked LLM responses and an in-memory spend ledger:
 - Timeout (`TimeoutError`) → `llm_timeout`, model called once.
 - No API key → `ai_disabled`, no fetch and no ledger reservation.
 - Cap: when the remaining daily budget is less than one worst-case call → `daily_cap_reached`, no fetch, nothing added to spend.
+- `reasoning: { enabled: false }` is sent only when the base URL is OpenRouter, never to other providers.
 - Worst-case cost of a 2,000-character request is under $0.01.
 
 ## `src/lib/abuse.test.ts` — rate limit, spend cap, public report privacy (4 tests)

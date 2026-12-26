@@ -4,34 +4,34 @@
 
 **Headline:** Find the savings hiding in your LLM bill.
 
-**Subheadline:** Audit model choice, caching, batch, and routing against published prices. See the assumptions before you act.
+**Subheadline:** Check model choice, caching, batch and routing against published prices, with every assumption on the page.
 
 **Primary CTA:** Audit my workload
 
 ## Social proof
 
-> **Mock example, not a customer result:** A two-line support and ticket-tagging workload shows how model choice, caching, and batch eligibility change the estimate.
+> **Mocked, not a customer result:** a two-line workload (a support bot and a nightly ticket-tagging job) showing how model choice, caching and batch eligibility change the estimate.
 
-Do not present this as a testimonial or measured customer saving. Replace it only with a real, consented case study and reproducible inputs.
+This block is an illustration. It gets replaced only by a real case study the customer has agreed to, with inputs anyone can reproduce.
 
 ## FAQ
 
 ### Is my data stored?
 
-Workload drafts stay in your browser until you submit them for a report. A submitted report is stored so its unique link can be opened. Contact details are collected only if you choose to email a report or request price alerts, and are not included in the public report. Reports and contact details are stored in a private Supabase Postgres database that only the server can access.
+Your workload stays in your browser until you ask for a report. The report is then saved so its link works. Your email and company name are only collected if you ask for the report by email or for price alerts, and they never appear on the public report. Reports and contact details live in a private Supabase Postgres database that only the server can read.
 
 ### How accurate is this?
 
-The arithmetic is deterministic and uses the dated prices and sources listed in the report. Model quality tiers, inferred token counts, routing shares, and the assumed 20% committed-capacity discount are estimates. Check the linked provider prices and test a recommended model on your own workload before changing production traffic.
+The math is deterministic and uses the dated list prices linked in the report, so the cost of your current setup is as accurate as the numbers you enter. The recommendations involve judgment: quality tiers come from public benchmarks, token counts guessed from a description are marked as inferred, and the routing split and 20% committed-capacity discount are stated assumptions. Test a recommended model on your own prompts before moving production traffic.
 
-### Does this call an AI model?
+### Does this use AI?
 
-Only optional plain-English workload extraction uses an LLM. Cost calculations and model comparisons are deterministic. AI intake remains disabled until a server-side provider key is configured; the manual form still works.
+Only to turn a plain-English description into workload lines, which you review and edit before anything is calculated. The costs and recommendations are plain code. If the AI step fails, the manual form still works.
 
-### Do I have to enter my email?
+### Do I have to give my email?
 
-No. You can see the cost report before choosing whether to submit an email address. Email is only used for the report link or, on low-savings workloads, an optional price-change alert.
+No. You see the full report first. Email is optional and only used to send you the report link or, for low-savings workloads, to tell you when prices drop.
 
 ### Are the savings guaranteed?
 
-No. The report estimates list-price savings under the inputs and assumptions shown. Provider contracts, actual cache hit rates, quality requirements, and implementation costs can change the result. Meterline's committed-capacity discount is an assignment assumption, not a live offer.
+No. They are list-price estimates based on what you entered. Negotiated contracts, real cache hit rates, quality needs and the work of switching models can all change the result. The committed-capacity discount is an assumption from the assignment, not a live Meterline offer.

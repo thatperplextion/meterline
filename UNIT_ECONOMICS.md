@@ -1,23 +1,54 @@
 # Unit economics
 
-This is a scenario model, not company financial data. Meterline is fictional for this assignment, and the 20% committed-capacity discount shown in the app is an assumed customer discount, not Meterline's take rate. No customer contracts, provider quotes, or conversion data have been supplied.
+Meterline is fictional, so every number here is an assumption, not company data. I have no customer contracts, provider quotes or conversion data. The 20% committed-capacity discount in the app is what the customer saves; it is not Meterline's margin.
 
-## Revenue assumptions
+## What a customer is worth
 
-Assume a converted customer routes $20,000/month of eligible LLM spend through a committed-capacity arrangement. Assume Meterline retains an 8% gross margin on that routed volume after provider cost and gives the customer the separate 20% discount represented in the app. That yields $1,600/month or $19,200 annual gross profit per active customer before operating expenses. At a 70% contribution margin after payment, support, and account overhead, contribution is $1,120/month ($13,440/year). These rates must be replaced with actual provider and contract terms; the 20% displayed saving does not prove that this margin is available.
+Assume a converted customer routes $20,000 a month of LLM spend through Meterline's committed capacity, and Meterline keeps 8% of that volume after paying the provider and funding the customer's 20% discount.
 
-## Acquisition cost and funnel
+- Gross profit: $20,000 × 8% = $1,600 a month, or $19,200 a year.
+- Contribution after support, payments and account management (70% of gross profit): $1,120 a month, or $13,440 a year.
 
-There is one planned acquisition channel: the shareable audit-report loop, seeded by a technical Show HN launch. Estimate the first 30-day effort at 40 founder hours valued at $100/hour, or $4,000. If that produces 100 completed audits, the fully loaded cost is $40 per completed audit. If 5% of completed audits book a qualified call and 25% of those calls become customers, the paid conversion is 1.25% of reports: 1.25 expected customers from the first 100 reports. At that early volume the implied CAC is $3,200 per customer ($4,000 / 1.25), not $40. The low sample size makes this a directional calculation, not a forecast.
+The 8% margin is the biggest unknown. If real provider terms only leave 4%, every figure below halves.
 
-At $1,120/month contribution, a $3,200 CAC has about 2.9 months of contribution payback, assuming the customer remains active and the margin assumption holds. A safer operating target is CAC below $6,720, six months of contribution, before fixed costs. Report → call booking must be measured independently from call → close; optimizing raw form submissions would hide weak qualification.
+## Acquisition cost by channel
 
-## What it takes to reach $1M ARR in 18 months
+All four GTM channels cost founder time, not ad spend. I price time at $100 an hour and assume each channel's report share from the 30-day plan.
 
-At $19,200 gross profit per customer per year, approximately 53 active customers produce just over $1M annual gross profit, but this is not $1M of recognized ARR. If ARR is measured as Meterline's retained 8% revenue on routed volume, each assumed customer contributes $19,200 annualized recurring revenue, again requiring 53 active customers. If the intended definition is gross API volume, 50 customers routing $20,000/month represent $12M annualized volume, not $1M Meterline revenue. The business must state which metric it means.
+| Channel | Hours in 30 days | Cost | Completed reports | Cost per report |
+|---|---|---|---|---|
+| Show HN launch and thread | 12 | $1,200 | 45 | $27 |
+| Reddit and newsletter write-up | 10 | $1,000 | 25 | $40 |
+| Replies on price-launch threads | 10 | $1,000 | 20 | $50 |
+| Price-drop alert emails | 8 | $800 | 10 | $80 |
+| Total | 40 | $4,000 | 100 | $40 |
 
-To reach 53 customers in 18 months, the team needs a repeatable funnel, low churn, enough eligible committed volume, reliable provider supply, and contract terms that preserve the assumed 8% margin while funding the customer discount. With a 1.25% report-to-customer conversion, 4,240 qualified completed reports are needed for 53 wins before churn. That is roughly 236 per month on average, with a higher pace later as the funnel ramps. If actual interview and conversion data show lower spend, lower willingness to route traffic, or smaller margins, this model should be revised rather than defended.
+Alerts look expensive at first because the list is small. They get cheaper every month because one email reaches every saved report.
 
-## Validation required
+## Conversions needed
 
-Validate customer spend bands, committed-use buying authority, gross margin after provider discounts, sales-cycle length, support cost, churn, and whether a self-serve audit reliably produces qualified calls. Until those inputs exist, treat every number above as an explicit assumption.
+Assume 5% of completed reports book a qualified call and 25% of calls become customers. That is 1.25% of reports, or 1.25 customers from the first 100.
+
+- CAC: $4,000 / 1.25 = $3,200 per customer.
+- Payback: $3,200 / $1,120 = about 2.9 months of contribution.
+
+To stay profitable I want CAC below six months of contribution, $6,720. At $40 per report, that means at least 0.6% of reports must become customers (for example 3% book a call and 20% of calls close). Below that, the tool costs more than it brings in. Report-to-call and call-to-customer have to be measured separately, because a high call rate with weak closes means the wrong people are booking.
+
+## What has to be true for $1M ARR in 18 months
+
+I define ARR as Meterline's own revenue (its 8% margin), not the API volume routed through it, which would be twelve times larger.
+
+- $1,000,000 / $19,200 per customer = 53 active customers by month 18.
+- At 1.25% report-to-customer, that needs 4,240 completed reports, about 236 a month on average, more in later months as the channels grow.
+- With 2% monthly churn, about 60 customers have to be won to have 53 left.
+
+For that to work:
+
+1. Average customer spend really is near $20,000 a month. A $5,000 average would need four times the customers.
+2. The 8% margin survives after the 20% customer discount.
+3. Report volume grows past the launch spike, mostly through the price-alert loop, since launches do not repeat.
+4. Teams are willing to route production traffic through a third party, which only real conversations can confirm.
+
+## What to validate first
+
+Real spend bands from interviews, who signs committed-use contracts, Meterline's true margin, sales-cycle length and churn. Until those exist, treat every number above as a placeholder.

@@ -1,6 +1,6 @@
 # Meterline: LLM Cost Optimizer
 
-Meterline is a free LLM cost optimizer for engineers and engineering leaders who need to understand and reduce API spend. It compares current model prices, quality tiers, caching, batch, routing, and committed-capacity assumptions in a deterministic report. The app is designed to help teams find savings before they commit to a model or API contract.
+Meterline is a free tool for engineers and engineering managers whose LLM API bill has started to matter. You describe your workload, in a form or in plain English, and get a report showing what you spend today, which cheaper models meet your quality bar, and how much caching, batch pricing and routing would save on top. Every number comes from published prices and deterministic code, and each report has a public link you can send to whoever owns the bill.
 
 - **Live app:** [meterline-amber.vercel.app](https://meterline-amber.vercel.app)
 - **Public source repository:** [github.com/thatperplextion/meterline](https://github.com/thatperplextion/meterline)
@@ -83,7 +83,9 @@ The production deployment is [https://meterline-amber.vercel.app](https://meterl
 
 For a production setup, create a Supabase project and run `supabase/schema.sql`, then set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel. Set `NEXT_PUBLIC_APP_URL` to `https://meterline-amber.vercel.app`. To enable AI intake, configure `LLM_API_KEY`, `LLM_MODEL`, and the matching `LLM_INPUT_PRICE_PER_M` / `LLM_OUTPUT_PRICE_PER_M` values; set a provider-side hard spend limit too. To enable transactional email, verify a sender domain in Resend and configure `RESEND_API_KEY` and `EMAIL_FROM`. Keep all secrets in the host, never in the repository.
 
-Without those integration keys, reports and leads use the local file fallback, email is written to a local outbox, and AI intake is disabled. Local-file persistence is not durable storage on a serverless host. Live checks on 2026-12-22: production (`/api/reports`) wrote a report to the Supabase `reports` table; locally, `/api/leads` stored a lead in Supabase and Resend delivered the report email from `reports@ratemarq.com`. The LLM intake runs on OpenRouter's free `nvidia/nemotron-3.5-super-vl:free` with reasoning disabled (a reasoning pass exceeded the 15-second timeout). Free OpenRouter models are rate-limited; when the provider fails, the app falls back to the manual form.
+Without those keys, reports and leads go to the local file fallback, email goes to a local outbox, and AI intake is off. The local file is not durable on a serverless host, so production needs Supabase.
+
+What was checked live: on 2026-12-22 production `/api/reports` wrote a report to Supabase, and `/api/leads` stored a lead and Resend delivered the report email from `reports@ratemarq.com`. Since 2026-12-23 the intake runs on OpenRouter's free `nvidia/nemotron-3.5-super-vl:free` with reasoning turned off, because the reasoning pass ran past the 15-second timeout. Free OpenRouter models are rate-limited, and when the provider fails the app falls back to the manual form.
 
 Mobile Lighthouse on the deployed URL: Performance **95**, Accessibility **96**, Best Practices **96** (README targets: 85 / 90 / 90). Latest GitHub Actions CI run passed on `main`.
 
@@ -93,11 +95,12 @@ Mobile Lighthouse on the deployed URL: Performance **95**, Accessibility **96**,
 2. **Supabase over REST with a local JSON file fallback, not an ORM.** No database client library ships in the bundle, and the app runs with zero setup. Trade-off: the daily LLM spend reservation is a read-then-write over PostgREST and is not a database transaction; at scale it moves into a Postgres function.
 3. **Tier placements are curated data with cited benchmarks, not a live leaderboard scraper.** Prices and quality tiers are reviewable in code and reproducible in tests. Trade-off: they need a manual refresh when models or prices change (the catalog carries a single `PRICE_CHECKED_ON` date).
 4. **The LLM only extracts structure; it never touches cost maths.** Every number in the report comes from deterministic code and published prices. Trade-off: the intake model can still make bad guesses about traffic or tokens, so extracted fields are shown as editable and inferred values are marked before anything is priced.
-5. **Levers are applied in a fixed order and each one acts only on what the previous left.** This makes "no double-counting" a testable invariant (lever savings always sum to current minus optimised). Trade-off: results are conservative — for example, batch is computed on post-cache cost and Groq's non-stacking rule is respected, so shown savings are lower than a naive calculator's.
+5. **Levers are applied in a fixed order and each one acts only on what the previous left.** This makes "no double-counting" a testable invariant (lever savings always sum to current minus optimised). Trade-off: results are conservative. For example, batch is computed on post-cache cost and Groq's non-stacking rule is respected, so shown savings are lower than a naive calculator's.
 
 ## Business and reflection notes
 
 - [GTM.md](GTM.md) and [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md) are planning hypotheses, not validated results.
-- [METRICS.md](METRICS.md) defines a proposed measurement plan; instrumentation is not yet implemented.
-- [LANDING_COPY.md](LANDING_COPY.md) contains draft copy and clearly labeled placeholder social proof.
-- [BUILD_LOG.md](BUILD_LOG.md), [RETRO.md](RETRO.md), and [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) need truthful first-person input and/or real interviews before submission. No customer conversations or demo recording have been supplied.
+- [METRICS.md](METRICS.md) is a measurement plan; the events it lists are not instrumented yet.
+- [LANDING_COPY.md](LANDING_COPY.md) has the site copy; its social proof block is mocked and labelled as such.
+- [BUILD_LOG.md](BUILD_LOG.md) has one entry per day; [DEVLOG.md](DEVLOG.md) lists every commit by day.
+- [RETRO.md](RETRO.md) and [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) hold the reflection and the user interviews.

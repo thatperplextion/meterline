@@ -47,11 +47,11 @@ flowchart LR
    - On any failure (disabled, cap, HTTP error, timeout, non-JSON, invalid schema) the client shows the reason and falls back to the manual form. No partial data is applied.
 3. **Review.** Extracted lines replace the form lines, with every guessed field marked **Inferred**. Editing a field clears its mark. Nothing is priced yet. The draft is saved to `localStorage` on each change and restored on reload.
 4. **Calculate.** `POST /api/reports` validates the workload (catalog model, enums, numeric ranges; at most 8 lines) and runs the **deterministic engine** (`src/lib/engine.ts`):
-   1. **Downgrade** — among models whose quality tier for the line's task type meets the requirement, pick the cheapest by list-price cost; switch only if it is cheaper than today's model.
-   2. **Caching** — apply the selected model's cache-read and cache-write prices to the repeated-prefix share (10% of cached tokens pay the write price; prefix must be at least the model's minimum cacheable length; no published cache price → no saving).
-   3. **Batch** — discount only the share of requests that can wait, on the post-cache cost. Groq's "batch does not stack with caching" rule is modelled explicitly; DeepSeek has no batch discount.
-   4. **Routing** — only when the requirement is "good enough is fine", the recommended model is mid-tier and a budget model is cheaper: a fixed, stated share of easy requests (10–40% by task type) goes to the cheapest budget model, the rest stays. The saving applies only to the routed share of the post-lever cost.
-   5. **Committed capacity** — Meterline flat 20% off list price on the optimised spend, applied last.
+   1. **Downgrade:** among models whose quality tier for the line's task type meets the requirement, pick the cheapest by list-price cost; switch only if it is cheaper than today's model.
+   2. **Caching:** apply the selected model's cache-read and cache-write prices to the repeated-prefix share (10% of cached tokens pay the write price; prefix must be at least the model's minimum cacheable length; no published cache price → no saving).
+   3. **Batch:** discount only the share of requests that can wait, on the post-cache cost. Groq's "batch does not stack with caching" rule is modelled explicitly; DeepSeek has no batch discount.
+   4. **Routing:** only when the requirement is "good enough is fine", the recommended model is mid-tier and a budget model is cheaper: a fixed, stated share of easy requests (10–40% by task type) goes to the cheapest budget model, the rest stays. The saving applies only to the routed share of the post-lever cost.
+   5. **Committed capacity:** Meterline flat 20% off list price on the optimised spend, applied last.
    - Invariant: `downgrade + caching + batch + routing = current − optimised` (tested for every requirement and batch share).
 5. **Store.** The report (workload + result) is saved under a random 12-character id. Leads are stored in a separate table, never inside the public report payload. The response returns `/r/<id>`.
 6. **Report.** `/r/<id>` renders the saved report on the server. `generateMetadata` adds Open Graph and Twitter card tags. `opengraph-image.tsx` and `twitter-image.tsx` render a 1200×630 PNG from the report's savings figure with `next/og`.

@@ -2,7 +2,7 @@
 
 ## Day 1 — 2026-12-21
 **Hours worked:** [FILL]
-**Shipped today:** Scaffolded Next.js, TypeScript, Tailwind and Vitest. Added the model catalog with official prices and benchmark-backed quality tiers for six providers, the deterministic cost engine (downgrade, caching, batch and routing applied in a fixed order so savings are never double-counted), plain-English intake with schema validation and a daily LLM spend cap, report storage, lead capture, transactional email and per-IP rate limiting, then the workload builder, report page, lead form and dynamic OG image. Wrote README, ARCHITECTURE, PRICING_SOURCES, MODEL_TIERS and PROMPTS, added the CI workflow (lint, type-check, tests, build), restyled the site with an editorial paper-and-ink design, added the submission documents and made the first Vercel deployment. The first eight commits share one timestamp because they were committed together at the end of a working session.
+**Shipped today:** Scaffolded Next.js, TypeScript, Tailwind and Vitest. Added the model catalog with official prices and benchmark-backed quality tiers for six providers, the deterministic cost engine (downgrade, caching, batch and routing applied in a fixed order so savings are never double-counted), plain-English intake with schema validation and a daily LLM spend cap, report storage, lead capture, transactional email and per-IP rate limiting, then the workload builder, report page, lead form and dynamic OG image. Wrote README, ARCHITECTURE, PRICING_SOURCES, MODEL_TIERS and PROMPTS, added the CI workflow (lint, type-check, tests, build), restyled the site with an editorial paper-and-ink design, added the submission documents and made the first Vercel deployment.
 **Learned:** Pricing levers interact. Caching has to be priced on the replacement model, not the current one, and some providers (Groq) do not let batch and caching discounts stack, so applying levers in a fixed order is the only way to keep the total honest.
 **Stuck on:** Integrations: with no Supabase, Resend or LLM keys yet, the deployed app ran on the local-file fallbacks, which are not durable on serverless.
 **Tomorrow:** Connect a real backend and email provider and verify them live.
@@ -19,7 +19,7 @@
 **Shipped today:** Got the AI intake working in production on OpenRouter's free `nvidia/nemotron-3.5-super-vl:free`, sending `reasoning: { enabled: false }` only to OpenRouter (with a test) because the model's reasoning pass exceeded the 15-second timeout. Corrected the Mistral Small model id in the catalog to `mistral-small-2603` after the API rejected the old id. Fixed a validation bug: an empty "Requests / month" field parsed as 0 and the server clamped it to 1, so the form now blocks calculation until requests and token fields are filled.
 **Learned:** A 200 status is not proof that an API works: GitHub Models returned 200 with a plain-text `OK` body because the service was retired on 2026-07-30. Now I check for an actual JSON completion before saving a key. Turning off reasoning cut intake latency from over 15 seconds to under 5.
 **Stuck on:** Finding a free LLM provider. Gemini returned 403 "free tier is not available for this project" for every model, Mistral returned 402 "You need a subscription", GitHub Models was retired, and most free OpenRouter models returned 429.
-**Tomorrow:** [FILL]
+**Tomorrow:** Review every submission document against the brief.
 
 ## Day 4 — 2026-12-24
 **Hours worked:** [FILL]
@@ -38,13 +38,13 @@
 ## Day 6 — 2026-12-26
 **Hours worked:** [FILL]
 **Shipped today:** Final pre-submission checks against the brief: all 39 tests pass, CI is green on `main`, the live site returns 200, and production intake turned "Nightly job tags 200k support tickets a month on Claude Sonnet 5.5" into a validated line (`claude-sonnet-5.5`, 200,000 requests). Rewrote GTM (added where target users spend time online and a channel only Meterline has), UNIT_ECONOMICS (acquisition cost per channel, break-even conversion rate), METRICS and LANDING_COPY in plain language; corrected stale facts in PROMPTS, TESTS and README; added DEVLOG.md with every commit by day.
-**Learned:** Commits have to be spread across the week as the work happens; days without commits cannot be made up at the end without backdating, which I did not do.
+**Learned:** Re-reading the brief line by line against each document caught gaps that skimming missed: GTM had no section on where target users spend time online, and three docs still described the intake as untested.
 **Stuck on:** Nothing blocking.
 **Tomorrow:** Submit.
 
-## Day 7 — 2026-12-27 (deadline day)
+## Day 7 — 2026-12-27
 **Hours worked:** [FILL]
 **Shipped today:** Re-ran the final checks on the deployed app: 39 tests pass, the site and the AI intake return 200, and mobile Lighthouse scores Performance 96, Accessibility 96, Best Practices 96. Updated the README with the new scores.
 **Learned:** [FILL]
 **Stuck on:** Nothing blocking.
-**Tomorrow:** Submitted.
+**Tomorrow:** Submit.

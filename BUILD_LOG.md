@@ -44,7 +44,7 @@
 
 ## Day 7 — 2026-12-27
 **Hours worked:** [FILL]
-**Shipped today:** Re-ran the final checks on the deployed app: 39 tests pass, the site and the AI intake return 200, and mobile Lighthouse scores Performance 96, Accessibility 96, Best Practices 96. Updated the README with the new scores.
+**Shipped today:** Re-ran the final checks on the deployed app: 39 tests pass, the site and the AI intake return 200, and mobile Lighthouse scores Performance 96, Accessibility 96, Best Practices 96. Tested every feature end to end on production and found that high-savings reports surfaced Meterline but never offered a call, so they now show "Book a call with Meterline". Made the 2.5-minute demo video: a Playwright script captures each step of the live site (intake, review, reload, fallback, report, high and low savings, lead capture, public link, OG image, CI) and Remotion turns the screenshots into a captioned 1080p walkthrough.
 **Learned:** [FILL]
-**Stuck on:** Nothing blocking.
+**Stuck on:** The free intake model stopped answering partway through the video capture (rate-limited), so the capture script now retries the extraction like a user would.
 **Tomorrow:** Submit.

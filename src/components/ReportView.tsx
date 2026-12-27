@@ -426,7 +426,7 @@ export default function ReportView({ report }: { report: StoredReport }) {
                   double-counting.
                 </p>
                 <a href="#lead" className="btn-primary mt-6">
-                  Get my Meterline price <span aria-hidden="true">→</span>
+                  Book a call with Meterline <span aria-hidden="true">→</span>
                 </a>
               </div>
               <div className="grid gap-px border border-bone/15 bg-bone/15 sm:grid-cols-2 lg:col-span-5">
@@ -548,14 +548,20 @@ export default function ReportView({ report }: { report: StoredReport }) {
         <section id="lead" className="mt-12 scroll-mt-4" aria-label="Get the report">
           <div className="grid overflow-hidden rounded-[3px] border border-ink/15 lg:grid-cols-2">
             <div className="on-dark bg-ink p-6 text-bone sm:p-8">
-              <p className="eyebrow-light">{tier === "low" ? "Price-drop alerts" : "Save this report"}</p>
+              <p className="eyebrow-light">{tier === "low" ? "Price-drop alerts" : tier === "high" ? "Book a call" : "Save this report"}</p>
               <h2 className="display mt-3 text-3xl text-bone sm:text-4xl sm:leading-[1.04]">
-                {tier === "low" ? "Tell me when prices drop for my stack" : "Get this report by email"}
+                {tier === "low"
+                  ? "Tell me when prices drop for my stack"
+                  : tier === "high"
+                    ? "Talk to Meterline about this workload"
+                    : "Get this report by email"}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-bone/65">
                 {tier === "low"
                   ? "Prices change often. Leave your email and we will message you when a model in this stack changes price or a cheaper option appears that fits."
-                  : "We will send a link to this report and tell you when a model in this stack changes price. No newsletter."}
+                  : tier === "high"
+                    ? "Leave your email and we will send this report, then reply to set up a 20-minute call to price committed capacity for this workload. No newsletter."
+                    : "We will send a link to this report and tell you when a model in this stack changes price. No newsletter."}
               </p>
               <div className="ticks-dark mt-6" aria-hidden="true" />
               <p className="mt-4 font-mono text-[10px] leading-relaxed tracking-[0.04em] text-bone/40 uppercase">

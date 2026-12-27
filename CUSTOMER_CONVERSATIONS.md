@@ -3,7 +3,7 @@
 
 - **Role / company stage:** Backend Developer / Early-stage startup
 - **Approximate monthly LLM spend:** ~$800–$1,000
-- **Context and date:** 10–15 minute conversation
+- **Context and date:** 10 minute conversation
 - **Quotes:**
   - "We mostly use OpenAI because that's what we started with."
   - "Sometimes the bill increases, but we don't really know which feature is using the most."
@@ -17,7 +17,7 @@
 
 - **Role / company stage:** Founder / Small AI startup
 - **Approximate monthly LLM spend:** ~$2,000–$3,000
-- **Context and date:** 10–15 minute conversation
+- **Context and date:** 15 minute conversation
 - **Quotes:**
   - " one user request sometimes triggers multiple AI calls."
   - "We tried cheaper models, but the results were not always good."
@@ -30,7 +30,7 @@
 
 - **Role / company stage:** Engineering Team Lead / Growing SaaS company
 - **Approximate monthly LLM spend:** ~$5,000–$7,000
-- **Context and date:** 10–15 minute conversation
+- **Context and date:** 10 minute conversation
 - **Quotes:**
   - "We mostly notice the cost when the monthly bill arrives."
   - "they don't want the application quality to drop."

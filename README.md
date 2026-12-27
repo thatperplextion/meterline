@@ -15,7 +15,7 @@ Meterline is a free tool for engineers and engineering managers whose LLM API bi
 
 ![Cost optimization method](screenshots/03-method.png)
 
-**Demo video:** _Add a link to a recording of the deployed app before submission._
+**Demo video:** [Watch the 2.5-minute walkthrough on Google Drive](https://drive.google.com/file/d/1uCBV87DMFb9q7Wgw-HKVdQaECqfm7rDn/view?usp=sharing)
 
 ## Quick start
 

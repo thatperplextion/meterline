@@ -16,6 +16,12 @@ One issue I found was the Requests/month field was left empty. The application t
 I fixed this by adding validation to the form before submission. Now users have to enter a valid request volume instead of  getting an incorrect report.
 
 ## 4. AI coding tools
-i used claude, chagpt, openrouter. I made sure it was only sent to OpenRouter and verified it with a test. I also tested the actual API responses myself before considering the issue fixed.
+I used Claude Code as my main coding tool and ChatGPT for quick questions and second opinions. OpenRouter is not a coding tool, it is the free LLM provider the intake runs on.
+
+Claude wrote most of the code and the docs. I gave it the direction, the design idea and the brief, and then I checked what came back. I also used it for the boring setup work: creating the Supabase project, the Resend key, the Vercel settings, and the script that recorded the demo video from the live site.
+
+What I did not trust it with: the prices and the cost maths. Every price had to come from an official pricing page, and the engine has 39 tests, including one that proves savings are not counted twice. I also did not trust it to say something works. I wanted to see it working on the live site.
+
+It was wrong more than once. When I set up the intake, it said GitHub Models worked because the test returned 200. When the live site failed, we printed the full response and it was only the word "OK". The service had been shut down. Another time it put LLM prices from memory into the settings, $0.15 and $0.60, but our own catalog said $0.33 and $0.71, so we fixed it. After that, my rule was simple: no "it works" until I see a real answer.
 ## 5. Self-rating
 i would likely to give my self a good observatory on this project and the basic idea of it solving a real problem. the deign and the master prompting and the creativeness side was given by me to ai which acted as a employer with the coding and designing part. i gave my complete hours on potential designing sense and problem solving architecture. the code quality is stuctured and verified by me.

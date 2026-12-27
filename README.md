@@ -87,7 +87,7 @@ Without those keys, reports and leads go to the local file fallback, email goes 
 
 What was checked live: on 2026-12-22 production `/api/reports` wrote a report to Supabase, and `/api/leads` stored a lead and Resend delivered the report email from `reports@ratemarq.com`. Since 2026-12-23 the intake runs on OpenRouter's free `nvidia/nemotron-3.5-super-vl:free` with reasoning turned off, because the reasoning pass ran past the 15-second timeout. Free OpenRouter models are rate-limited, and when the provider fails the app falls back to the manual form.
 
-Mobile Lighthouse on the deployed URL: Performance **95**, Accessibility **96**, Best Practices **96** (README targets: 85 / 90 / 90). Latest GitHub Actions CI run passed on `main`.
+Mobile Lighthouse on the deployed URL, re-run on 2026-12-27: Performance **96**, Accessibility **96**, Best Practices **96** (brief targets: 85 / 90 / 90). Latest GitHub Actions CI run passed on `main`.
 
 ## Decisions (5 trade-offs)
 

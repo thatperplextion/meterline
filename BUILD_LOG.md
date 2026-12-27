@@ -41,3 +41,10 @@
 **Learned:** Commits have to be spread across the week as the work happens; days without commits cannot be made up at the end without backdating, which I did not do.
 **Stuck on:** Nothing blocking.
 **Tomorrow:** Submit.
+
+## Day 7 — 2026-12-27 (deadline day)
+**Hours worked:** [FILL]
+**Shipped today:** Re-ran the final checks on the deployed app: 39 tests pass, the site and the AI intake return 200, and mobile Lighthouse scores Performance 96, Accessibility 96, Best Practices 96. Updated the README with the new scores.
+**Learned:** [FILL]
+**Stuck on:** Nothing blocking.
+**Tomorrow:** Submitted.
